@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>直書稿紙產生器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      /* Font injection for KaiTi (Standard Kai) fallback */
+      @font-face {
+        font-family: 'KaiTi';
+        src: local('KaiTi'), local('BiauKai'), local('DFKai-SB'), local('楷体');
+      }
+
+      /* Print Specific Overrides */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+        body {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          background: white;
+        }
+        /* Hide everything by default during print */
+        body > * {
+          display: none !important;
+        }
+        /* Only display the print root */
+        #print-root {
+          display: block !important;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: auto !important;
+          margin: 0;
+          padding: 0;
+          background-color: white;
+        }
+        /* Ensure the preview container inside print root is visible */
+        #print-root * {
+          display: block;
+        }
+        
+        .print-page {
+          page-break-after: always;
+          break-after: page;
+          box-shadow: none !important;
+          margin: 0 !important;
+          width: 210mm !important;
+          height: 297mm !important;
+          overflow: hidden;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100 text-slate-900 h-screen overflow-hidden">
+    <div id="root" class="h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

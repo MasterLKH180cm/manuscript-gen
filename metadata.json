@@ -1,0 +1,5 @@
+{
+  "name": "Manuscript Gen",
+  "description": "A traditional Chinese vertical text formatting tool that simulates manuscript paper for A4 printing and PDF generation.",
+  "requestFramePermissions": []
+}
